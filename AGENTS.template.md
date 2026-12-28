@@ -4,7 +4,7 @@
 
 - **Feder project ID:** `<FEDER_PROJECT_ID>`
 - **Technology stack:** <STACK>
-- **Verification commands:** <BUILD_TEST_LINT_COMMANDS>
+- **Verification commands:** <JUST_RECIPES>
 
 ## Planning and approval
 
@@ -21,5 +21,6 @@
 - Work only within the approved plan. Update phase progress and check results in the same Feder note using the skill's revision-safe workflow.
 - Prefer Blood where practical; follow its agent skill. Explain limitations before proposing a different stack.
 - Use Raven as the visual baseline for UI work. Reuse its compatible components and tokens.
+- Use a root-level `justfile` as the standard build and task runner. Run applicable build, test, check, lint, formatting and development tasks through `just` recipes; maintain those recipes as tooling changes.
 - Preserve existing project conventions and unrelated changes. Keep personal paths, credentials and Feder library data out of version control.
 - Run the agreed verification commands; report failures and deviations honestly. Mark the Feder plan complete only when all approved phases and checks are finished.
