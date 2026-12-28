@@ -1,6 +1,6 @@
 # Workflow
 
-A reusable starting point for new projects with an AI coding agent. Prefer Blood for implementation, Feder for project knowledge and planning, and Raven for interface design.
+A reusable starting point for new projects with an AI coding agent. Prefer Blood for implementation, Feder for project knowledge and planning, Raven for interface design, and `just` as the build and task runner.
 
 ## Quick start
 
@@ -11,7 +11,8 @@ Bootstrap this project using https://github.com/Askath/Workflow.
 Read its README and follow the complete setup instructions.
 Use its AGENTS.md template to configure this repository.
 Prefer Blood where practical, connect Feder MCP and install its
-agent skills, and use Raven for UI design if this project has a UI.
+agent skills, use a justfile for build and development commands,
+and use Raven for UI design if this project has a UI.
 Ask for missing information, preserve existing configuration, and
 verify the setup. Create all implementation plans in Feder and
 wait for my explicit approval before implementing anything.
@@ -23,7 +24,8 @@ wait for my explicit approval before implementing anything.
 | --- | --- | --- |
 | [Blood](https://github.com/anomalyco/blood) | Preferred implementation language | [Website](https://blood-lang.org) · [Getting started](https://github.com/anomalyco/blood#get-started) · [Language guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md) · [Agent skill](https://github.com/anomalyco/blood/blob/dev/skills/blood/SKILL.md) · [Examples](https://github.com/anomalyco/blood/blob/dev/examples/README.md) |
 | [Feder MCP](https://github.com/Askath/Feder-MCP) | Project notes, requirements, plans and templates | [Setup and compatibility](https://github.com/Askath/Feder-MCP#compatibility-and-upgrades) · [Agent skills](https://github.com/Askath/Feder-MCP#feder-agent-skills) · [Planning walkthrough](https://github.com/Askath/Feder-MCP/blob/main/.agents/skills/fill-out-template/walkthrough.md) |
-| [Raven](https://github.com/Askath/raven) | Shared design system and reusable UI components | [Installation](https://github.com/Askath/raven#install-in-an-angular-app) · [Component catalog](https://raven-angular-docs.electdell33.chatgpt.site/) · [Storybook](https://raven-angular-docs.electdell33.chatgpt.site/storybook/index.html) · [Figma](https://www.figma.com/design/2K4DloDzXiWtLCpFI7aKT6) |
+| [Raven](https://github.com/Askath/raven) | Shared design system and reusable UI components | [Installation](https://github.com/Askath/raven#install-in-an-angular-app) · [Component catalog](https://raven-angular-docs.electdell33.chatgpt.site/) · [Storybook](https://raven-angular-docs.electdell33.chatgpt.site/storybook/index.html) · [Figma](https://www.figma.com/design/2K4DloDzXiWtLCpFI7aKT6) | 
+| [just](https://github.com/casey/just) | Unified build and development task runner | [Manual](https://just.systems/man/en/) · [Installation](https://github.com/casey/just#installation) |
 
 Raven's hosted previews are private. If they are unavailable, use the repository's [local build instructions](https://github.com/Askath/raven#build-locally).
 
@@ -103,13 +105,21 @@ instead of adding an incompatible dependency.
 - Keep the interface consistent across modes; verify readability, contrast, keyboard interaction and reduced-transparency behavior where applicable.
 - Skip UI dependencies for projects without a user interface.
 
-### 4. Verify the baseline
+### 4. just — build and task runner
+
+- Install [just](https://github.com/casey/just) if missing and verify it with `just --version`.
+- Create or extend a root-level `justfile` as the standard entry point for project commands. Wrap the actual compiler, package manager or build tools rather than replacing them.
+- Provide consistent recipes such as `just build`, `just test`, `just check`, `just lint`, `just fmt` and `just run` where applicable. Add setup or development recipes when useful; do not invent commands or add empty recipes.
+- Preserve existing recipes. Use `just --list` to validate and discover them, and verify applicable recipes against the project's real tooling. Record them in the agent instructions and use them in CI where practical.
+
+### 5. Verify the baseline
 
 Before implementing features:
 
 - [ ] Blood is installed, its skill has been read, and a minimal check or test passes where Blood is used.
 - [ ] Feder MCP is registered and its ten skills are available; the correct project's short ID is recorded in the agent instructions.
 - [ ] Raven is installed or its design guidance is recorded for the chosen UI stack, when applicable.
+- [ ] A root `justfile` exposes the project's applicable build and verification tasks.
 - [ ] The `AGENTS.md` baseline is installed or merged, with the verified project ID, chosen stack, verification commands and mandatory Feder planning/approval rules.
 - [ ] Personal paths, credentials, databases and note contents remain outside version control.
 - [ ] The agent reports what changed, what was verified and any outstanding setup steps.
