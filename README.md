@@ -9,10 +9,12 @@ Open your new repository in Codex or another coding agent and paste:
 ```text
 Bootstrap this project using https://github.com/Askath/Workflow.
 Read its README and follow the complete setup instructions.
+Use its AGENTS.md template to configure this repository.
 Prefer Blood where practical, connect Feder MCP and install its
 agent skills, and use Raven for UI design if this project has a UI.
 Ask for missing information, preserve existing configuration, and
-verify the setup before starting implementation.
+verify the setup. Create all implementation plans in Feder and
+wait for my explicit approval before implementing anything.
 ```
 
 ## Tooling
@@ -28,6 +30,12 @@ Raven's hosted previews are private. If they are unavailable, use the repository
 ## Setup instructions for coding agents
 
 Follow these steps in the **target project**, not in this Workflow repository. Inspect the existing files, dependencies and agent configuration first. Ask for the project requirements and target platforms if they are unknown. Use upstream documentation for version-specific setup and do not install redundant tooling.
+
+### Agent guidelines
+
+Use [AGENTS.template.md](AGENTS.template.md) as the baseline for the target repository's `AGENTS.md` (or equivalent agent instructions). If the target already has instructions, merge the baseline while retaining project-specific guidance; ask about conflicts. Fill in the verified Feder project ID, chosen technology stack and actual verification commands as they become available. Do not invent missing values.
+
+All implementation tasks require a saved Feder **Implementation plan**, created with the [fill-out-template skill](https://github.com/Askath/Feder-MCP/blob/main/.agents/skills/fill-out-template/SKILL.md), and explicit user approval of that plan. No implementation may begin without confirmation. If Feder is unavailable, stop before implementation and explain the blocker.
 
 ### 1. Blood — implementation
 
@@ -102,8 +110,8 @@ Before implementing features:
 - [ ] Blood is installed, its skill has been read, and a minimal check or test passes where Blood is used.
 - [ ] Feder MCP is registered and its ten skills are available; the correct project's short ID is recorded in the agent instructions.
 - [ ] Raven is installed or its design guidance is recorded for the chosen UI stack, when applicable.
-- [ ] Existing `AGENTS.md` guidance is preserved and updated with the chosen stack and project-specific conventions.
+- [ ] The `AGENTS.md` baseline is installed or merged, with the verified project ID, chosen stack, verification commands and mandatory Feder planning/approval rules.
 - [ ] Personal paths, credentials, databases and note contents remain outside version control.
 - [ ] The agent reports what changed, what was verified and any outstanding setup steps.
 
-Do not start feature implementation or modify Feder notes during bootstrap.
+Do not start implementation or modify Feder notes during bootstrap. Once the baseline is ready, create a Feder Implementation plan for the requested work and wait for the user's explicit approval.
