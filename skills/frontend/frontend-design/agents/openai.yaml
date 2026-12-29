@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Design"
+  short_description: "Build responsive interfaces from designs and mockups"
+  default_prompt: "Use $frontend-design to implement a responsive interface using this project's design system."
